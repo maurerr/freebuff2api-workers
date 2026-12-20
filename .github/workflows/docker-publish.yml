@@ -1,19 +1,13 @@
 name: Sync upstream and publish multi-architecture image
 
 on:
-  # Run once when this workflow is changed, enabling an immediate first execution.
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/docker-publish.yml"
   workflow_dispatch:
-  # One-off builds can be requested with a commit message containing [build-now].
-  # Limit this exception to changes to this workflow; normal builds remain upstream-gated.
+  # Permit a one-off forced build only when this workflow file is changed with [build-now].
   push:
     branches: [main]
     paths:
       - ".github/workflows/docker-publish.yml"
-  # Poll upstream once per night. Image publishing is skipped unless upstream advanced.
+  # Normal scheduled runs publish only when upstream advances.
   schedule:
     - cron: "15 2 * * *"
 
