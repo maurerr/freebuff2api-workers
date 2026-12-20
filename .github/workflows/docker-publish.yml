@@ -1,6 +1,12 @@
 name: Sync upstream and publish multi-architecture image
 
 on:
+  # Run once when this workflow is changed, enabling an immediate first execution.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/docker-publish.yml"
+  workflow_dispatch:
   # Poll upstream once per night. Image publishing is skipped unless upstream advanced.
   schedule:
     - cron: "15 2 * * *"
